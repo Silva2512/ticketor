@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticketor — Book Your Movie Tickets Now!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========== RESPONSIVE HEADER / NAVBAR ========== -->
+  <header class="navbar" id="top" aria-label="Primary navigation">
+    <div class="navbar__bar">
+      <div class="navbar__left">
+        <a href="#top" class="navbar__brand" aria-label="Ticketor home">
+          <img
+            src="assets/ticketor-icon.svg"
+            alt=""
+            class="navbar__logo-icon"
+            width="31.4466"
+            height="20.7087"
+          />
+          <img
+            src="assets/ticketor-wordmark.svg"
+            alt="Ticketor"
+            class="navbar__logo-wordmark"
+            width="113.698"
+            height="21.1165"
+          />
+        </a>
+
+        <nav class="navbar__links" aria-label="Main menu">
+          <a href="#movies" class="navbar__btn navbar__btn--text">Movies</a>
+          <a href="#festivals" class="navbar__btn navbar__btn--text">Cinemas</a>
+        </nav>
+      </div>
+
+      <div class="navbar__right">
+        <button
+          type="button"
+          class="navbar__search"
+          id="searchToggle"
+          aria-label="Search movies and cinemas"
+          aria-expanded="false"
+          aria-controls="searchPanel"
+        >
+          <img
+            src="assets/search-divider.svg"
+            alt=""
+            class="navbar__search-asset"
+            width="65"
+            height="25.5196"
+          />
+          <svg
+            class="navbar__search-icon-mobile"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" stroke="#F1F1F3" stroke-width="1.8" />
+            <path d="M16.5 16.5L21 21" stroke="#F1F1F3" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="navbar__auth">
+          <a href="#newsletter" class="navbar__btn navbar__btn--login">
+            <img
+              src="assets/login-icon.svg"
+              alt=""
+              class="navbar__icon"
+              width="24"
+              height="24"
+            />
+            <span>login</span>
+          </a>
+
+          <a href="#newsletter" class="navbar__btn navbar__btn--signup">
+            <img
+              src="assets/signup-icon.svg"
+              alt=""
+              class="navbar__icon"
+              width="24"
+              height="24"
+            />
+            <span>Sign Up</span>
+          </a>
+        </div>
+
+        <button
+          type="button"
+          class="navbar__toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Inline search dropdown -->
+    <div class="navbar__search-panel" id="searchPanel" hidden>
+      <form class="search-form" id="searchForm" role="search">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-form__input"
+          placeholder="Search movies, genres, or cinemas..."
+          aria-label="Search movies"
+        />
+        <button type="submit" class="btn btn--primary btn--sm">Search</button>
+      </form>
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <div class="navbar__mobile" id="mobileMenu" hidden>
+      <nav class="navbar__mobile-links" aria-label="Mobile menu">
+        <a href="#movies" class="navbar__mobile-link">Movies</a>
+        <a href="#festivals" class="navbar__mobile-link">Cinemas</a>
+      </nav>
+      <div class="navbar__mobile-auth">
+        <a href="#newsletter" class="navbar__btn navbar__btn--login navbar__mobile-btn">
+          <img src="assets/login-icon.svg" alt="" class="navbar__icon" width="24" height="24" />
+          <span>login</span>
+        </a>
+        <a href="#newsletter" class="navbar__btn navbar__btn--signup navbar__mobile-btn">
+          <img src="assets/signup-icon.svg" alt="" class="navbar__icon" width="24" height="24" />
+          <span>Sign Up</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="assets/hero-bg.png" alt="" class="hero__bg-img" />
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="hero__content container">
+        <div class="hero__headline">
+          <h1 class="hero__title">Book Your Movie<br />Tickets Now!</h1>
+          <p class="hero__subtitle">Watch the latest movies at your favorite cinemas</p>
+        </div>
+
+        <div class="hero__actions">
+          <a href="#movies" class="btn btn--primary">
+            <span>Explore Movies</span>
+            <img src="assets/arrow-right.svg" alt="" width="24" height="24" />
+          </a>
+          <a href="#festivals" class="btn btn--ghost">Find Cinema</a>
+        </div>
+
+        <div class="hero__stats" aria-label="Platform highlights">
+          <div class="stat">
+            <p class="stat__value">500 +</p>
+            <p class="stat__label">Movies Available</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">150 +</p>
+            <p class="stat__label">Cinema Locations</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">1M +</p>
+            <p class="stat__label">Happy Customers</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SPECIAL OFFER STRIP ========== -->
+    <section class="offer-strip" aria-label="Special offer">
+      <div class="offer-strip__inner container">
+        <p class="offer-strip__text">
+          Special Offer: Buy 2 tickets, get 1 FREE! Valid this weekend only.
+        </p>
+        <a href="#festivals" class="offer-strip__link">Learn More</a>
+      </div>
+    </section>
+
+    <!-- ========== CURRENTLY IN CINEMAS ========== -->
+    <section class="movies-section container" id="movies">
+      <div class="section-header">
+        <div class="section-header__copy">
+          <h2 class="section-header__title">Currently In Cinemas</h2>
+          <p class="section-header__desc">
+            Discover the latest movies now playing in cinemas — Book your tickets today!
+          </p>
+        </div>
+        <a href="#top-movies" class="view-all">
+          <span>View All</span>
+          <img src="assets/alt-arrow-right.svg" alt="" width="24" height="24" />
+        </a>
+      </div>
+
+      <div class="movies-carousel">
+        <button type="button" class="carousel-btn carousel-btn--prev" data-target="track-current" aria-label="Previous movies">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="movies-track" id="track-current">
+          <article class="movie-card">
+            <div class="movie-card__poster">
+              <img src="assets/movie-revoir.png" alt="Revoir Paris poster" loading="lazy" />
+              <div class="movie-card__overlay">
+                <a href="movie-details.html?movie=revoir" class="movie-card__book">Book Now</a>
+                <a href="movie-details.html?movie=revoir" class="movie-card__trailer">Watch Trailer</a>
+              </div>
+            </div>
+            <div class="movie-card__body">
+              <div class="movie-card__top">
+                <div class="movie-card__meta">
+                  <h3 class="movie-card__title">Revoir Paris</h3>
+                  <p class="movie-card__genre">Drama</p>
+                </div>
+                <div class="movie-card__rating">
+                  <img src="assets/star-icon.svg" alt="" width="14" height="13" />
+                  <span>8.5</span>
+                </div>
+              </div>
+              <div class="movie-card__bottom">
+                <span class="movie-card__duration">
+                  <img src="assets/clock-icon.svg" alt="" width="14" height="14" />
+                  1h 45m
+                </span>
+                <span class="movie-card__badge">R</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <div class="movie-card__poster">
+              <img src="assets/movie-limonov.png" alt="Limonov poster" loading="lazy" />
+              <div class="movie-card__overlay">
+                <a href="movie-details.html?movie=limonov" class="movie-card__book">Book Now</a>
+                <a href="movie-details.html?movie=limonov" class="movie-card__trailer">Watch Trailer</a>
+              </div>
+            </div>
+            <div class="movie-card__body">
+              <div class="movie-card__top">
+                <div class="movie-card__meta">
+                  <h3 class="movie-card__title">Limonov</h3>
+                  <p class="movie-card__genre">Drama, History</p>
+                </div>
+                <div class="movie-card__rating">
+                  <img src="assets/star-icon.svg" alt="" width="14" height="13" />
+                  <span>7.6</span>
+                </div>
+              </div>
+              <div class="movie-card__bottom">
+                <span class="movie-card__duration">
+                  <img src="assets/clock-icon.svg" alt="" width="14" height="14" />
+                  2h 18m
+                </span>
+                <span class="movie-card__badge">PG-13</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <div class="movie-card__poster">
+              <img src="assets/movie-f1.png" alt="F1 The Movie poster" loading="lazy" />
+              <div class="movie-card__overlay">
+                <a href="movie-details.html?movie=f1" class="movie-card__book">Book Now</a>
+                <a href="movie-details.html?movie=f1" class="movie-card__trailer">Watch Trailer</a>
+              </div>
+            </div>
+            <div class="movie-card__body">
+              <div class="movie-card__top">
+                <div class="movie-card__meta">
+                  <h3 class="movie-card__title">F1 The Movie</h3>
+                  <p class="movie-card__genre">Action</p>
+                </div>
+                <div class="movie-card__rating">
+                  <img src="assets/star-icon.svg" alt="" width="14" height="13" />
+                  <span>8.5</span>
+                </div>
+              </div>
+              <div class="movie-card__bottom">
+                <span class="movie-card__duration">
+                  <img src="assets/clock-icon.svg" alt="" width="14" height="14" />
+                  2h 2m
+                </span>
+                <span class="movie-card__badge">PG</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <div class="movie-card__poster">
+              <img src="assets/movie-tuche.png" alt="Tuche poster" loading="lazy" />
+              <div class="movie-card__overlay">
+                <a href="movie-details.html?movie=tuche" class="movie-card__book">Book Now</a>
+                <a href="movie-details.html?movie=tuche" class="movie-card__trailer">Watch Trailer</a>
+              </div>
+            </div>
+            <div class="movie-card__body">
+              <div class="movie-card__top">
+                <div class="movie-card__meta">
+                  <h3 class="movie-card__title">Tuche</h3>
+                  <p class="movie-card__genre">Comedy</p>
+                </div>
+                <div class="movie-card__rating">
+                  <img src="assets/star-icon.svg" alt="" width="14" height="13" />
+                  <span>5.5</span>
+                </div>
+              </div>
+              <div class="movie-card__bottom">
+                <span class="movie-card__duration">
+                  <img src="assets/clock-icon.svg" alt="" width="14" height="14" />
+                  1h 35m
+                </span>
+                <span class="movie-card__badge">PG-13</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <div class="movie-card__poster">
+              <img src="assets/movie-f1.png" alt="F1 The Movie poster" loading="lazy" />
+              <div class="movie-card__overlay">
+                <a href="movie-details.html?movie=f1" class="movie-card__book">Book Now</a>
+                <a href="movie-details.html?movie=f1" class="movie-card__trailer">Watch Trailer</a>
+              </div>
+            </div>
+            <div class="movie-card__body">
+              <div class="movie-card__top">
+                <div class="movie-card__meta">
+                  <h3 class="movie-card__title">F1: Apex</h3>
+                  <p class="movie-card__genre">Action, Sport</p>
+                </div>
+                <div class="movie-card__rating">
+                  <img src="assets/star-icon.svg" alt="" width="14" height="13" />
+                  <span>8.8</span>
+                </div>
+              </div>
+              <div class="movie-card__bottom">
+                <span class="movie-card__duration">
+                  <img src="assets/clock-icon.svg" alt="" width="14" height="14" />
+                  2h 10m
+                </span>
+                <span class="movie-card__badge">PG-13</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" class="carousel-btn carousel-btn--next" data-target="track-current" aria-label="Next movies">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== TOP 10 MOVIES THIS WEEK ========== -->
+    <section class="movies-section container" id="top-movies">
+      <div class="section-header">
+        <div class="section-header__copy">
+          <h2 class="section-header__title">Top 10 movies this week</h2>
+          <p class="section-header__desc">
+            Audience favorites climbing the charts right now.
+          </p>
+        </div>
+        <a href="#movies" class="view-all">
+          <span>View All</span>
+          <img src="assets/alt-arrow-right.svg" alt="" width="24" height="24" />
+        </a>
+      </div>
+
+      <div class="movies-carousel">
+        <button type="button" class="carousel-btn carousel-btn--prev" data-target="track-top" aria-label="Previous top movies">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="movies-track" id="track-top">
+          <article class="movie-card">
+            <div class="movie-card__poster">
+              <img src="assets/movie-f1.png" alt="F1 The Movie poster" loading="lazy" />
+              <div class="movie-card__overlay">
+                <a href="movie-details.html?movie=f1" class="movie-card__book">Book Now</a>
+                <a href="movie-details.html?movie=f1" class="movie-card__trailer">Watch Trailer</a>
+              </div>
+            </div>
+            <div class="movie-card__body">
+              <div class="movie-card__top">
+                <div class="movie-card__meta">
+                  <h3 class="movie-card__title">F1 The Movie</h3>
+                  <p class="movie-card__genre">Action</p>
+                </div>
+                <div class="movie-card__rating">
+                  <img src="assets/star-icon.svg" alt="" width="14" height="13" />
+                  <span>8.5</span>
+                </div>
+              </div>
+              <div class="movie-card__bottom">
+                <span class="movie-card__duration">
+                  <img src="assets/clock-icon.svg" alt="" width="14" height="14" />
+                  2h 2m
+                </span>
+                <span class="movie-card__badge">PG</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <div class="movie-card__poster">
+              <img src="assets/movie-revoir.png" alt="Revoir Paris poster" loading="lazy" />
+              <div class="movie-card__overlay">
+                <a href="movie-details.html?movie=revoir" class="movie-card__book">Book Now</a>
+                <a href="movie-details.html?movie=revoir" class="movie-card__trailer">Watch Trailer</a>
+              </div>
+            </div>
+            <div class="movie-card__body">
+              <div class="movie-card__top">
+                <div class="movie-card__meta">
+                  <h3 class="movie-card__title">Revoir Paris</h3>
+                  <p class="movie-card__genre">Drama</p>
+                </div>
+                <div class="movie-card__rating">
+                  <img src="assets/star-icon.svg" alt="" width="14" height="13" />
+                  <span>8.5</span>
+                </div>
+              </div>
+              <div class="movie-card__bottom">
+                <span class="movie-card__duration">
+                  <img src="assets/clock-icon.svg" alt="" width="14" height="14" />
+                  1h 45m
+                </span>
+                <span class="movie-card__badge">R</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <div class="movie-card__poster">
+              <img src="assets/movie-limonov.png" alt="Limonov poster" loading="lazy" />
+              <div class="movie-card__overlay">
+                <a href="movie-details.html?movie=limonov" class="movie-card__book">Book Now</a>
+                <a href="movie-details.html?movie=limonov" class="movie-card__trailer">Watch Trailer</a>
+              </div>
+            </div>
+            <div class="movie-card__body">
+              <div class="movie-card__top">
+                <div class="movie-card__meta">
+                  <h3 class="movie-card__title">Limonov</h3>
+                  <p class="movie-card__genre">Drama, History</p>
+                </div>
+                <div class="movie-card__rating">
+                  <img src="assets/star-icon.svg" alt="" width="14" height="13" />
+                  <span>7.6</span>
+                </div>
+              </div>
+              <div class="movie-card__bottom">
+                <span class="movie-card__duration">
+                  <img src="assets/clock-icon.svg" alt="" width="14" height="14" />
+                  2h 18m
+                </span>
+                <span class="movie-card__badge">PG-13</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <div class="movie-card__poster">
+              <img src="assets/movie-tuche.png" alt="Tuche poster" loading="lazy" />
+              <div class="movie-card__overlay">
+                <a href="movie-details.html?movie=tuche" class="movie-card__book">Book Now</a>
+                <a href="movie-details.html?movie=tuche" class="movie-card__trailer">Watch Trailer</a>
+              </div>
+            </div>
+            <div class="movie-card__body">
+              <div class="movie-card__top">
+                <div class="movie-card__meta">
+                  <h3 class="movie-card__title">Tuche</h3>
+                  <p class="movie-card__genre">Comedy</p>
+                </div>
+                <div class="movie-card__rating">
+                  <img src="assets/star-icon.svg" alt="" width="14" height="13" />
+                  <span>5.5</span>
+                </div>
+              </div>
+              <div class="movie-card__bottom">
+                <span class="movie-card__duration">
+                  <img src="assets/clock-icon.svg" alt="" width="14" height="14" />
+                  1h 35m
+                </span>
+                <span class="movie-card__badge">PG-13</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <div class="movie-card__poster">
+              <img src="assets/movie-revoir.png" alt="Revoir Paris poster" loading="lazy" />
+              <div class="movie-card__overlay">
+                <a href="movie-details.html?movie=revoir" class="movie-card__book">Book Now</a>
+                <a href="movie-details.html?movie=revoir" class="movie-card__trailer">Watch Trailer</a>
+              </div>
+            </div>
+            <div class="movie-card__body">
+              <div class="movie-card__top">
+                <div class="movie-card__meta">
+                  <h3 class="movie-card__title">Midnight Echo</h3>
+                  <p class="movie-card__genre">Thriller</p>
+                </div>
+                <div class="movie-card__rating">
+                  <img src="assets/star-icon.svg" alt="" width="14" height="13" />
+                  <span>8.1</span>
+                </div>
+              </div>
+              <div class="movie-card__bottom">
+                <span class="movie-card__duration">
+                  <img src="assets/clock-icon.svg" alt="" width="14" height="14" />
+                  1h 52m
+                </span>
+                <span class="movie-card__badge">R</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" class="carousel-btn carousel-btn--next" data-target="track-top" aria-label="Next top movies">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== FESTIVALS & SPECIAL OFFERS ========== -->
+    <section class="festivals-section container" id="festivals">
+      <div class="centered-heading">
+        <h2 class="centered-heading__title">
+          Now Showing with Festivals, Screenings and Special Offers
+        </h2>
+        <p class="centered-heading__desc">
+          Unique film events and limited-time offers — don’t miss what’s coming next.
+        </p>
+      </div>
+
+      <div class="festivals-grid">
+        <article class="festival-card">
+          <img src="assets/festival-horror.png" alt="Horror Film Festival" class="festival-card__bg" loading="lazy" />
+          <div class="festival-card__scrim" aria-hidden="true"></div>
+          <span class="festival-card__badge">Special Event</span>
+          <div class="festival-card__content">
+            <div class="festival-card__copy">
+              <h3 class="festival-card__title">Horror Film Festival</h3>
+              <p class="festival-card__subtitle">Spine-chilling classics</p>
+            </div>
+            <a href="#promo" class="btn btn--primary">
+              <span>Learn More</span>
+              <img src="assets/arrow-right.svg" alt="" width="24" height="24" />
+            </a>
+          </div>
+        </article>
+
+        <article class="festival-card">
+          <img src="assets/festival-student.png" alt="Student Discount" class="festival-card__bg" loading="lazy" />
+          <div class="festival-card__scrim festival-card__scrim--student" aria-hidden="true"></div>
+          <span class="festival-card__badge">Limit Time</span>
+          <div class="festival-card__content">
+            <div class="festival-card__copy">
+              <h3 class="festival-card__title">Student Discount</h3>
+              <p class="festival-card__subtitle">
+                <span class="text-accent">50% off</span> all weekday matinee show
+              </p>
+            </div>
+            <a href="#promo" class="btn btn--primary">
+              <span>Learn More</span>
+              <img src="assets/arrow-right.svg" alt="" width="24" height="24" />
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED PROMO + PARTNER LOGOS ========== -->
+    <section class="promo-section container" id="promo">
+      <div class="promo-card">
+        <div class="promo-card__media">
+          <img src="assets/featured-poster.png" alt="Movie theater preview" class="promo-card__img" loading="lazy" />
+          <div class="promo-card__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="promo-card__body">
+          <div class="promo-card__copy">
+            <h2 class="promo-card__title">Book tickets to your favorite movies Online</h2>
+            <p class="promo-card__desc">
+              Get a sneak peek at the most popular current movie trailers and be the first to know about the hottest upcoming releases
+            </p>
+          </div>
+          <div class="promo-card__actions">
+            <a href="#movies" class="btn btn--primary btn--md">Book Movie Ticket</a>
+            <a href="#faq" class="btn btn--outline btn--md">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="partners" aria-label="Partner platforms">
+        <img src="assets/partner-netflix.svg" alt="Netflix" class="partners__logo" />
+        <img src="assets/partner-showmax.svg" alt="Showmax" class="partners__logo" />
+        <img src="assets/partner-disney.svg" alt="Disney" class="partners__logo partners__logo--tall" />
+        <div class="partners__imdb" aria-label="IMDb">
+          <img src="assets/partner-imdb-bg.svg" alt="" class="partners__imdb-bg" />
+          <img src="assets/partner-imdb-text.svg" alt="IMDb" class="partners__imdb-text" />
+        </div>
+        <img src="assets/partner-rotten.svg" alt="Rotten Tomatoes" class="partners__logo" />
+        <img src="assets/partner-prime.png" alt="Prime Video" class="partners__logo partners__logo--prime" />
+      </div>
+    </section>
+
+    <!-- ========== MOBILE APP SECTION ========== -->
+    <section class="app-section container" id="app">
+      <div class="app-section__media">
+        <img src="assets/iphone-mockup.png" alt="Ticketor mobile app mockup" class="app-section__phone" loading="lazy" />
+      </div>
+      <div class="app-section__body">
+        <div class="app-section__copy">
+          <h2 class="app-section__title">Enjoy Ticketor mobile app experience</h2>
+          <p class="app-section__desc">
+            Watch offline on the Ticketor app when you download titles to your iPhone, iPad, Tablet, or Android device.
+          </p>
+        </div>
+        <div class="app-section__badges">
+          <a href="#app" aria-label="Download on the App Store">
+            <img src="assets/badge-appstore.png" alt="App Store" width="164" height="53" loading="lazy" />
+          </a>
+          <a href="#app" aria-label="Get it on Google Play">
+            <img src="assets/badge-playstore.png" alt="Google Play" width="193" height="53" loading="lazy" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="testimonials-section container" id="testimonials">
+      <div class="centered-heading centered-heading--narrow">
+        <h2 class="centered-heading__title">Happy Customers</h2>
+        <p class="centered-heading__desc">Hear what our satisfied moviegoers have to say</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonials-col">
+          <article class="testimonial-card">
+            <img src="assets/stars-5.svg" alt="5 out of 5 stars" width="116" height="19" />
+            <p class="testimonial-card__quote">
+              “I messed up the showtime and customer support fixed it in under 5 minutes on chat. Didn’t even lose my loyalty points. Impressed.”
+            </p>
+            <div class="testimonial-card__author">
+              <img src="assets/avatar-ada.png" alt="Ada" width="56" height="56" loading="lazy" />
+              <div>
+                <p class="testimonial-card__name">Ada</p>
+                <p class="testimonial-card__role">Movie goer</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <img src="assets/stars-4.svg" alt="4 out of 5 stars" width="116" height="19" />
+            <p class="testimonial-card__quote">
+              “The dark mode and minimal pop-ups made late-night browsing painless. Other sites spam me with trailers auto-playing; this one respected my bandwidth.”
+            </p>
+            <div class="testimonial-card__author">
+              <img src="assets/avatar-mathew.png" alt="Mathew" width="56" height="56" loading="lazy" />
+              <div>
+                <p class="testimonial-card__name">Mathew</p>
+                <p class="testimonial-card__role">Artist</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="testimonials-col">
+          <article class="testimonial-card">
+            <img src="assets/stars-5.svg" alt="5 out of 5 stars" width="116" height="19" />
+            <p class="testimonial-card__quote">
+              “Three taps, ticket bought, QR scanned and done. This is how it should work.”
+            </p>
+            <div class="testimonial-card__author">
+              <img src="assets/avatar-jumi.png" alt="Jumi" width="56" height="56" loading="lazy" />
+              <div>
+                <p class="testimonial-card__name">Jumi</p>
+                <p class="testimonial-card__role">Developer</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <img src="assets/stars-5.svg" alt="5 out of 5 stars" width="116" height="19" />
+            <p class="testimonial-card__quote">
+              “Wish list feature is underrated. I tagged three upcoming releases and got opening-night seat drops before they sold out. Chose recliners, prepaid popcorn, barcode flashed and doors opened without fuss.”
+            </p>
+            <div class="testimonial-card__author">
+              <img src="assets/avatar-james.png" alt="James" width="56" height="56" loading="lazy" />
+              <div>
+                <p class="testimonial-card__name">James</p>
+                <p class="testimonial-card__role">Teacher</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="testimonials-col">
+          <article class="testimonial-card">
+            <img src="assets/stars-5.svg" alt="5 out of 5 stars" width="116" height="19" />
+            <p class="testimonial-card__quote">
+              “Booked two IMAX seats in 45 seconds; the live seat map never stuttered and highlighted rows I’d rated before. Nitpick: indie titles lurk under genre filters, an “arthouse” tab would take this from great to flawless.”
+            </p>
+            <div class="testimonial-card__author">
+              <img src="assets/avatar-jenifer.png" alt="Jenifer" width="56" height="56" loading="lazy" />
+              <div>
+                <p class="testimonial-card__name">Jenifer</p>
+                <p class="testimonial-card__role">Movie goer</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <img src="assets/stars-alt.svg" alt="5 out of 5 stars" width="116" height="19" />
+            <p class="testimonial-card__quote">
+              “Ticketor consistently goes above and beyond my expectations.”
+            </p>
+            <div class="testimonial-card__author">
+              <img src="assets/avatar-john.png" alt="John" width="56" height="56" loading="lazy" />
+              <div>
+                <p class="testimonial-card__name">John</p>
+                <p class="testimonial-card__role">Banker</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ACCORDION ========== -->
+    <section class="faq-section container" id="faq">
+      <div class="centered-heading">
+        <h2 class="centered-heading__title">Frequently Asked Questions</h2>
+        <p class="centered-heading__desc">
+          Find answers to the most common questions quickly and easily.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-item__trigger" aria-expanded="false">
+            <span>What is Ticketor?</span>
+            <img src="assets/plus-icon.svg" alt="" width="24" height="24" class="faq-item__icon" />
+          </button>
+          <div class="faq-item__panel" hidden>
+            <p>Ticketor is a fast cinema ticket booking platform where you can browse showtimes, pick seats on a live map, and check in with a QR code.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-item__trigger" aria-expanded="false">
+            <span>Can I modify my seat selection after booking a ticket?</span>
+            <img src="assets/plus-icon.svg" alt="" width="24" height="24" class="faq-item__icon" />
+          </button>
+          <div class="faq-item__panel" hidden>
+            <p>Yes — you can change your seats up to 2 hours before the screening from your bookings dashboard, subject to availability.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-item__trigger" aria-expanded="false">
+            <span>How do I claim special offers and student discounts?</span>
+            <img src="assets/plus-icon.svg" alt="" width="24" height="24" class="faq-item__icon" />
+          </button>
+          <div class="faq-item__panel" hidden>
+            <p>Verify your student ID once in your account settings or apply a promo code right before checkout on eligible weekday matinee screenings.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-item__trigger" aria-expanded="false">
+            <span>Is my payment information secure with Ticketor?</span>
+            <img src="assets/plus-icon.svg" alt="" width="24" height="24" class="faq-item__icon" />
+          </button>
+          <div class="faq-item__panel" hidden>
+            <p>All payments are encrypted end-to-end using industry-standard TLS and processed through PCI-DSS compliant payment partners.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-item__trigger" aria-expanded="false">
+            <span>What if I have trouble booking tickets through the app?</span>
+            <img src="assets/plus-icon.svg" alt="" width="24" height="24" class="faq-item__icon" />
+          </button>
+          <div class="faq-item__panel" hidden>
+            <p>Our support team is available via live chat 24/7 and typically resolves booking or showtime issues in under 5 minutes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-cta">
+        <h3 class="faq-cta__title">Still have a question?</h3>
+        <p class="faq-cta__desc">Please contact us</p>
+        <a href="#newsletter" class="btn btn--primary btn--rounded">Contact US</a>
+      </div>
+    </section>
+
+    <!-- ========== NEWSLETTER CTA ========== -->
+    <section class="newsletter-section container" id="newsletter">
+      <div class="newsletter__glow" aria-hidden="true"></div>
+      <div class="newsletter__header">
+        <h2 class="newsletter__title">Ready to watch &amp; Book Movies?</h2>
+        <p class="newsletter__desc">
+          Subscribe to our newsletter. Enter your email to create or restart your membership.
+        </p>
+      </div>
+
+      <form class="newsletter-form" id="newsletterForm">
+        <div class="newsletter-form__row">
+          <label class="newsletter-form__input-wrap">
+            <img src="assets/mail-icon.svg" alt="" width="16" height="16" />
+            <input
+              type="email"
+              id="newsletterEmail"
+              placeholder="Enter your email"
+              required
+              aria-label="Email address"
+            />
+          </label>
+          <button type="submit" class="btn btn--primary">Sign Up</button>
+        </div>
+        <p class="newsletter-form__terms">
+          By clicking Sign Up you're confirming that you agree with our Terms and Conditions.
+        </p>
+        <p class="newsletter-form__feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div class="footer__brand-col">
+        <a href="#top" class="navbar__brand footer__brand" aria-label="Ticketor home">
+          <img src="assets/ticketor-icon.svg" alt="" class="navbar__logo-icon" width="31.4466" height="20.7087" />
+          <img src="assets/ticketor-wordmark.svg" alt="Ticketor" class="navbar__logo-wordmark" width="113.698" height="21.1165" />
+        </a>
+        <p class="footer__about">
+          Book cinema tickets effortlessly across 150+ locations. Discover the latest releases, festivals, and exclusive offers in one place.
+        </p>
+        <div class="footer__socials">
+          <a href="#" aria-label="Instagram"><img src="assets/social-instagram.svg" alt="" width="28" height="28" /></a>
+          <a href="#" aria-label="X (Twitter)"><img src="assets/social-x.svg" alt="" width="28" height="28" /></a>
+          <a href="#" aria-label="LinkedIn"><img src="assets/social-linkedin.svg" alt="" width="28" height="28" /></a>
+        </div>
+        <div class="footer__legal">
+          <p>Copyright © 2016 - 2025 Ticketor.<br />All rights reserved.</p>
+          <div class="footer__legal-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of service</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4>Find a Movie</h4>
+          <a href="#movies">In Theaters</a>
+          <a href="#top-movies">Top Movies</a>
+          <a href="#movies">Coming Soon</a>
+        </div>
+        <div class="footer__col">
+          <h4>Company</h4>
+          <a href="#promo">About Us</a>
+          <a href="#promo">Partnerships</a>
+          <a href="#app">Get the App</a>
+        </div>
+        <div class="footer__col">
+          <h4>Help</h4>
+          <a href="#newsletter">Contact Us</a>
+          <a href="#newsletter">Subscription</a>
+          <a href="#faq">FAQs</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom-art" aria-hidden="true">
+      <img src="assets/footer-bottom-glow.png" alt="" loading="lazy" />
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

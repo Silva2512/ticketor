@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticketor — F1 The Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="movie-details.css" />
+</head>
+<body>
+  <!-- ========== RESPONSIVE HEADER / NAVBAR ========== -->
+  <header class="navbar" id="top" aria-label="Primary navigation">
+    <div class="navbar__bar">
+      <div class="navbar__left">
+        <a href="index.html" class="navbar__brand" aria-label="Ticketor home">
+          <img src="assets/ticketor-icon.svg" alt="" class="navbar__logo-icon" width="31.4466" height="20.7087" />
+          <img src="assets/ticketor-wordmark.svg" alt="Ticketor" class="navbar__logo-wordmark" width="113.698" height="21.1165" />
+        </a>
+
+        <nav class="navbar__links" aria-label="Main menu">
+          <a href="index.html#movies" class="navbar__btn navbar__btn--text">Movies</a>
+          <a href="index.html#festivals" class="navbar__btn navbar__btn--text">Cinemas</a>
+        </nav>
+      </div>
+
+      <div class="navbar__right">
+        <button
+          type="button"
+          class="navbar__search"
+          id="searchToggle"
+          aria-label="Search movies and cinemas"
+          aria-expanded="false"
+          aria-controls="searchPanel"
+        >
+          <img src="assets/search-divider.svg" alt="" class="navbar__search-asset" width="65" height="25.5196" />
+          <svg class="navbar__search-icon-mobile" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="#F1F1F3" stroke-width="1.8" />
+            <path d="M16.5 16.5L21 21" stroke="#F1F1F3" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="navbar__auth">
+          <a href="index.html#newsletter" class="navbar__btn navbar__btn--login">
+            <img src="assets/login-icon.svg" alt="" class="navbar__icon" width="24" height="24" />
+            <span>login</span>
+          </a>
+          <a href="index.html#newsletter" class="navbar__btn navbar__btn--signup">
+            <img src="assets/signup-icon.svg" alt="" class="navbar__icon" width="24" height="24" />
+            <span>Sign Up</span>
+          </a>
+        </div>
+
+        <button
+          type="button"
+          class="navbar__toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="navbar__search-panel" id="searchPanel" hidden>
+      <form class="search-form" id="searchForm" role="search">
+        <input type="search" id="searchInput" class="search-form__input" placeholder="Search movies, genres, or cinemas..." aria-label="Search movies" />
+        <button type="submit" class="btn btn--primary btn--sm">Search</button>
+      </form>
+    </div>
+
+    <div class="navbar__mobile" id="mobileMenu" hidden>
+      <nav class="navbar__mobile-links" aria-label="Mobile menu">
+        <a href="index.html#movies" class="navbar__mobile-link">Movies</a>
+        <a href="index.html#festivals" class="navbar__mobile-link">Cinemas</a>
+      </nav>
+      <div class="navbar__mobile-auth">
+        <a href="index.html#newsletter" class="navbar__btn navbar__btn--login navbar__mobile-btn">
+          <img src="assets/login-icon.svg" alt="" class="navbar__icon" width="24" height="24" />
+          <span>login</span>
+        </a>
+        <a href="index.html#newsletter" class="navbar__btn navbar__btn--signup navbar__mobile-btn">
+          <img src="assets/signup-icon.svg" alt="" class="navbar__icon" width="24" height="24" />
+          <span>Sign Up</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="md-main">
+    <!-- ========== HERO BACKDROP + TITLE + MEDIA SPLIT ========== -->
+    <section class="md-hero" aria-label="Movie overview">
+      <div class="md-hero__backdrop" aria-hidden="true">
+        <img src="assets/hero-bg.png" alt="" id="mdBackdropImg" />
+        <div class="md-hero__scrim"></div>
+      </div>
+
+      <div class="md-container">
+        <h1 class="md-hero__title" id="mdTitle">F1 THE MOVIE</h1>
+
+        <div class="md-media">
+          <div class="md-media__poster">
+            <img src="assets/movie-f1.png" alt="F1 The Movie poster" id="mdPosterImg" />
+          </div>
+
+          <button
+            type="button"
+            class="md-media__trailer"
+            id="trailerBtn"
+            aria-label="Play official trailer"
+          >
+            <img src="assets/hero-bg.png" alt="" id="mdTrailerThumb" />
+            <span class="md-media__play" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.8-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SUMMARY + ACTIONS + DIRECTOR/WRITER ========== -->
+    <section class="md-summary md-container" aria-label="Movie summary">
+      <div class="md-summary__grid">
+        <div class="md-summary__copy">
+          <h2 class="md-section-label">Summary</h2>
+          <p class="md-summary__text" id="mdSummary">
+            Follow Sonny Hayes, a legendary former Formula 1 driver pulled out of retirement to mentor a fearless young rookie at APXGP. Pushing an underdog team to its limits across iconic circuits, both drivers must confront past rivalries and high-stakes pressure to earn a final shot at glory.
+          </p>
+
+          <div class="md-credits">
+            <div class="md-credit">
+              <span class="md-credit__role">Director</span>
+              <span class="md-credit__name" id="mdDirector">Joseph Kosinski</span>
+            </div>
+            <div class="md-credit">
+              <span class="md-credit__role">Writers</span>
+              <span class="md-credit__name" id="mdWriters">Ehren Kruger</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md-summary__actions">
+          <button type="button" class="md-btn md-btn--primary" id="getTicketsBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2 2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V9Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path d="M9 7v10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" />
+            </svg>
+            <span>Get Tickets</span>
+          </button>
+
+          <button type="button" class="md-btn md-btn--outline" id="favBtn" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 20.5s-7.5-4.7-9.5-9.2C.9 7.6 3.1 4 6.8 4c2.1 0 3.7 1.1 5.2 2.8C13.5 5.1 15.1 4 17.2 4c3.7 0 5.9 3.6 4.3 7.3-2 4.5-9.5 9.2-9.5 9.2Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span id="favBtnLabel">Add to Favorites</span>
+          </button>
+        </div>
+      </div>
+      <p class="md-toast" id="mdToast" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ========== CAST (5-COLUMN PORTRAIT ROW) ========== -->
+    <section class="md-cast md-container" id="cast" aria-label="Cast">
+      <div class="md-section-head">
+        <h2 class="md-section-title">Cast</h2>
+        <a href="#cast" class="md-view-all">
+          <span>View All</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="md-cast__grid" id="castGrid">
+        <!-- Populated dynamically by movie-details.js -->
+      </div>
+    </section>
+
+    <!-- ========== USER REVIEWS ========== -->
+    <section class="md-reviews md-container" id="reviews" aria-label="User reviews">
+      <div class="md-section-head">
+        <h2 class="md-section-title">User Reviews</h2>
+        <a href="#reviews" class="md-view-all">
+          <span>View All</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Score Summary + Breakdown Bars -->
+      <div class="md-score-row">
+        <div class="md-score-summary">
+          <div class="md-score-box" id="mdScoreBox">7.5</div>
+          <div class="md-score-summary__copy">
+            <span class="md-score-summary__label">User Score</span>
+            <strong class="md-score-summary__verdict" id="mdScoreVerdict">Generally Favorable</strong>
+          </div>
+        </div>
+
+        <div class="md-breakdown">
+          <div class="md-bar-row">
+            <span class="md-bar-row__label">Positive</span>
+            <div class="md-bar-track">
+              <div class="md-bar-fill md-bar-fill--positive" style="width: 68%;"></div>
+            </div>
+            <span class="md-bar-row__meta">68% (1,240)</span>
+          </div>
+
+          <div class="md-bar-row">
+            <span class="md-bar-row__label">Average</span>
+            <div class="md-bar-track">
+              <div class="md-bar-fill md-bar-fill--average" style="width: 22%;"></div>
+            </div>
+            <span class="md-bar-row__meta">22% (402)</span>
+          </div>
+
+          <div class="md-bar-row">
+            <span class="md-bar-row__label">Negative</span>
+            <div class="md-bar-track">
+              <div class="md-bar-fill md-bar-fill--negative" style="width: 10%;"></div>
+            </div>
+            <span class="md-bar-row__meta">10% (184)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="md-tabs" role="tablist" aria-label="Filter reviews">
+        <button type="button" class="md-tab is-active" role="tab" aria-selected="true" data-filter="all">All Reviews</button>
+        <button type="button" class="md-tab" role="tab" aria-selected="false" data-filter="positive">Positive Reviews</button>
+        <button type="button" class="md-tab" role="tab" aria-selected="false" data-filter="average">Average Reviews</button>
+        <button type="button" class="md-tab" role="tab" aria-selected="false" data-filter="negative">Negative Reviews</button>
+      </div>
+
+      <!-- 2-Column Reviews Grid with bottom fade + Load more toggle -->
+      <div class="md-reviews-wrap is-collapsed" id="reviewsWrap">
+        <div class="md-reviews-grid" id="reviewsGrid">
+          <!-- Populated dynamically by movie-details.js -->
+        </div>
+
+        <div class="md-reviews-fade" id="reviewsFade" aria-hidden="true"></div>
+      </div>
+
+      <div class="md-load-more-wrap">
+        <button type="button" class="md-load-more" id="loadMoreBtn" aria-expanded="false">
+          <span class="md-load-more__circle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span id="loadMoreText">Load more reviews</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== TRAILER MODAL ========== -->
+  <div class="md-modal" id="trailerModal" role="dialog" aria-modal="true" aria-labelledby="trailerModalTitle" hidden>
+    <div class="md-modal__backdrop" id="trailerCloseBg"></div>
+    <div class="md-modal__dialog">
+      <div class="md-modal__head">
+        <h3 id="trailerModalTitle">Official Trailer</h3>
+        <button type="button" class="md-modal__close" id="trailerClose" aria-label="Close trailer">×</button>
+      </div>
+      <div class="md-modal__stage">
+        <img src="assets/hero-bg.png" alt="" id="trailerModalImg" />
+        <div class="md-modal__overlay">
+          <p>Trailer preview — attach your MP4 or YouTube embed URL here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div class="footer__brand-col">
+        <a href="index.html" class="navbar__brand footer__brand" aria-label="Ticketor home">
+          <img src="assets/ticketor-icon.svg" alt="" class="navbar__logo-icon" width="31.4466" height="20.7087" />
+          <img src="assets/ticketor-wordmark.svg" alt="Ticketor" class="navbar__logo-wordmark" width="113.698" height="21.1165" />
+        </a>
+        <p class="footer__about">
+          Book cinema tickets effortlessly across 150+ locations. Discover the latest releases, festivals, and exclusive offers in one place.
+        </p>
+        <div class="footer__socials">
+          <a href="#" aria-label="Instagram"><img src="assets/social-instagram.svg" alt="" width="28" height="28" /></a>
+          <a href="#" aria-label="X (Twitter)"><img src="assets/social-x.svg" alt="" width="28" height="28" /></a>
+          <a href="#" aria-label="LinkedIn"><img src="assets/social-linkedin.svg" alt="" width="28" height="28" /></a>
+        </div>
+        <div class="footer__legal">
+          <p>Copyright © 2016 - 2025 Ticketor.<br />All rights reserved.</p>
+          <div class="footer__legal-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of service</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4>Find a Movie</h4>
+          <a href="index.html#movies">In Theaters</a>
+          <a href="index.html#top-movies">Top Movies</a>
+          <a href="index.html#movies">Coming Soon</a>
+        </div>
+        <div class="footer__col">
+          <h4>Company</h4>
+          <a href="index.html#promo">About Us</a>
+          <a href="index.html#promo">Partnerships</a>
+          <a href="index.html#app">Get the App</a>
+        </div>
+        <div class="footer__col">
+          <h4>Help</h4>
+          <a href="index.html#newsletter">Contact Us</a>
+          <a href="index.html#newsletter">Subscription</a>
+          <a href="index.html#faq">FAQs</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom-art" aria-hidden="true">
+      <img src="assets/footer-bottom-glow.png" alt="" loading="lazy" />
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="movie-details.js"></script>
+</body>
+</html>
